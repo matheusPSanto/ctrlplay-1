@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitação de Cotação</title>
+
+  <style>
+  /* Configuração geral da página */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+  }
+
+  /* Caixa do formulário */
+  form {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Espaçamento entre cada bloco de campo */
+  form div {
+    margin-bottom: 20px;
+  }
+
+  /* Estilização dos textos das etiquetas (labels) */
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333333;
+    font-size: 14px;
+  }
+
+  /* Estilização das caixas de entrada (inputs) */
+  input[type="text"],
+  input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  /* Efeito visual quando o usuário clica no campo */
+  input[type="text"]:focus,
+  input[type="number"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+    outline: none;
+  }
+
+  /* Estilização do botão de enviar */
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Solicitar Orçamento</h2>
+  
+  <form action="https://formsubmit.co" method="POST">
+    
+  <form action="/cotacao" method="POST">
+  <div>
+    <label for="medicacao">Medicação em falta:</label>
+    <input type="text" id="medicacao" name="medicacao" required>
+  </div>
+
+  <div>
+    <label for="distribuidora">Distribuidora:</label>
+    <input type="text" id="distribuidora" name="distribuidora" required>
+  </div>
+
+  <div>
+    <label for="preco">Preço:</label>
+    <input type="number" id="preco" name="preco" step="0.01" min="0" required>
+  </div>
+
+  <button type="submit">Enviar Cotação</button>
+</form>
+</div>
+
+</body>
+</html>
